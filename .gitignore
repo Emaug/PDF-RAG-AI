@@ -1,0 +1,10 @@
+# Secrets: never push
+.env
+
+# Input: Docling JSON files (the folder is kept via .gitkeep)
+input/*
+!input/.gitkeep
+
+__pycache__/
+*.pyc
+venv/

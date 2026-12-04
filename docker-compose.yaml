@@ -1,0 +1,73 @@
+# The whole system. One folder per module, each module is its own REST service.
+services:
+  docling:
+    image: quay.io/docling-project/docling-serve-cpu
+    ports:
+      - "127.0.0.1:5001:5001"
+    environment:
+      - DOCLING_SERVE_ENABLE_UI=1
+      - DOCLING_SERVE_MAX_SYNC_WAIT=600
+    volumes:
+      - docling-models:/opt/app-root/src/.cache/docling/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  cleaner:   # Docling JSON -> [{id, text, metadata}]
+    build: ./cleaner
+    environment:
+      DOCLING_URL: http://docling:5001
+    ports:
+      - "127.0.0.1:8000:8000"   # http://localhost:8000/docs
+    depends_on:
+      docling:
+        condition: service_healthy
+    volumes:
+      - ./input:/app/input:ro
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "127.0.0.1:6333:6333"   # dashboard: http://localhost:6333/dashboard
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  index:     # embeds, stores and searches in Qdrant
+    build: ./index
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      DOC_FIELD: document
+    ports:
+      - "127.0.0.1:8001:8000"   # http://localhost:8001/docs
+    depends_on:
+      - qdrant
+
+  rag:       # question -> answer with sources
+    build: ./rag
+    env_file: .env
+    environment:
+      INDEX_URL: http://index:8000
+    ports:
+      - "127.0.0.1:8002:8000"   # http://localhost:8002/docs
+    depends_on:
+      - index
+
+  orchestrator:
+    build: ./orchestrator
+    environment:
+      CLEANER_URL: http://cleaner:8000
+      INDEX_URL: http://index:8000
+      MAX_TOKENS: 512
+    depends_on:
+      - cleaner
+      - index
+    volumes:
+      - ./input:/app/input:ro
+
+volumes:
+  docling-models:
+  qdrant_data:
