@@ -27,6 +27,7 @@ class ChunksIn(BaseModel):
 
 class MetadataIn(ChunksIn):
     json_path: str                 # same file as for /hybrid, used to find the images
+    image_folder: str | None = None  # folder with the picture PNGs, default "<json folder>/<name>_images"
 
 
 @app.get("/info")
@@ -137,7 +138,7 @@ def metadata(body: MetadataIn):
     json_path = Path(body.json_path)
     base = json_path.stem.replace("_formulas", "")
     pictures = picture_files(json.loads(json_path.read_text(encoding="utf-8")),
-                             f"{json_path.parent}/{base}_images")
+                             body.image_folder or f"{json_path.parent}/{base}_images")
     out = []
     for c in body.chunks:
         refs = c.get("doc_items") or []
