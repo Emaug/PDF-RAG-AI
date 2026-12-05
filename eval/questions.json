@@ -1,0 +1,133 @@
+{
+  "document": "0211159v1",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "fact",
+      "question": "Who introduced the Ricci flow equation?",
+      "expected_pages": [1],
+      "must_contain": ["Hamilton"]
+    },
+    {
+      "id": "q02",
+      "type": "fact",
+      "question": "Who wrote the paper 'The entropy formula for the Ricci flow and its geometric applications'?",
+      "expected_pages": [1],
+      "must_contain": ["Perelman"]
+    },
+    {
+      "id": "q03",
+      "type": "fact",
+      "question": "Which institute was the author affiliated with?",
+      "expected_pages": [1],
+      "must_contain": ["Steklov"]
+    },
+    {
+      "id": "q04",
+      "type": "fact",
+      "question": "Which conjecture for closed three-manifolds would follow from carrying out Hamilton's program?",
+      "expected_pages": [2, 3],
+      "must_contain": ["geometrization"]
+    },
+    {
+      "id": "q05",
+      "type": "definition",
+      "question": "What is a breather in the Ricci flow?",
+      "expected_pages": [6],
+      "must_contain": ["diffeomorphism"]
+    },
+    {
+      "id": "q06",
+      "type": "definition",
+      "question": "What are trivial breathers called?",
+      "expected_pages": [6, 7],
+      "must_contain": ["soliton"]
+    },
+    {
+      "id": "q07",
+      "type": "fact",
+      "question": "Which inequality, due to L. Gross, is used to handle the shrinking breather case?",
+      "expected_pages": [4, 9],
+      "must_contain": ["logarithmic Sobolev"]
+    },
+    {
+      "id": "q08",
+      "type": "fact",
+      "question": "What does the no local collapsing theorem say for a closed manifold M and finite time T?",
+      "expected_pages": [10],
+      "must_contain": ["not locally collapsing"]
+    },
+    {
+      "id": "q09",
+      "type": "definition",
+      "question": "When is a metric called kappa-noncollapsed on the scale rho?",
+      "expected_pages": [10],
+      "must_contain": ["volume"]
+    },
+    {
+      "id": "q10",
+      "type": "fact",
+      "question": "The functional W is analogous to what quantity from statistical physics?",
+      "expected_pages": [11],
+      "must_contain": ["entropy"]
+    },
+    {
+      "id": "q11",
+      "type": "definition",
+      "question": "What is the reduced volume and how does it behave as tau decreases?",
+      "expected_pages": [14, 18],
+      "must_contain": ["increasing"]
+    },
+    {
+      "id": "q12",
+      "type": "fact",
+      "question": "Who found an entropy formula for the Ricci flow in dimension two?",
+      "expected_pages": [12],
+      "must_contain": ["Chow"]
+    },
+    {
+      "id": "q13",
+      "type": "fact",
+      "question": "What does the pseudolocality theorem in section 10 show?",
+      "expected_pages": [4, 23, 24],
+      "must_contain": ["euclidean"]
+    },
+    {
+      "id": "q14",
+      "type": "fact",
+      "question": "What is the only oriented two-dimensional ancient solution satisfying the assumptions of 11.1?",
+      "expected_pages": [28],
+      "must_contain": ["round sphere"]
+    },
+    {
+      "id": "q15",
+      "type": "fact",
+      "question": "Into which two parts is the manifold decomposed for large times in section 13?",
+      "expected_pages": [37, 38],
+      "must_contain": ["thick", "thin"]
+    },
+    {
+      "id": "q16",
+      "type": "fact",
+      "question": "In section 13, what does M_thick converge to for large times?",
+      "expected_pages": [37],
+      "must_contain": ["hyperbolic"]
+    },
+    {
+      "id": "q17",
+      "type": "not_in_doc",
+      "question": "In what year did Perelman receive the Fields Medal?",
+      "expected_pages": [],
+      "must_contain": [],
+      "should_refuse": true
+    },
+    {
+      "id": "q18",
+      "type": "not_in_doc",
+      "question": "What programming language is used to simulate the Ricci flow in this paper?",
+      "expected_pages": [],
+      "must_contain": [],
+      "should_refuse": true
+    }
+  ]
+}

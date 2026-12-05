@@ -68,6 +68,19 @@ services:
     volumes:
       - ./input:/app/input:ro
 
+  eval:      # test questions -> score. Run: docker compose run --rm eval
+    image: python:3.12-slim
+    profiles: ["eval"]          # not started by "docker compose up"
+    command: python /eval/eval.py
+    environment:
+      INDEX_URL: http://index:8000
+      RAG_URL: http://rag:8000
+    depends_on:
+      - index
+      - rag
+    volumes:
+      - ./eval:/eval:ro
+
 volumes:
   docling-models:
   qdrant_data:
