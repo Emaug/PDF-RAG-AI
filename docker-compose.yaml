@@ -74,10 +74,8 @@ services:
     command: python /eval/eval.py
     environment:
       INDEX_URL: http://index:8000
-      RAG_URL: http://rag:8000
     depends_on:
       - index
-      - rag
     volumes:
       - ./eval:/eval:ro
 
